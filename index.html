@@ -146,6 +146,15 @@
     .visual-label.top { top: 20px; }
     .visual-label.bottom { bottom: 20px; }
     .visual-center { position: relative; color: #e6ffdf; font-size: 1.7rem; font-weight: 700; letter-spacing: -.08em; }
+    .overview {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 0 auto clamp(30px, 4vw, 56px); padding: 18px 0;
+      border: 1px solid var(--line); border-radius: 18px; background: var(--surface);
+    }
+    .overview div { padding: 4px 22px; display: flex; flex-direction: column-reverse; }
+    .overview div + div { border-left: 1px solid var(--line); }
+    .overview dt { color: var(--muted); font-size: .85rem; font-weight: 600; }
+    .overview dd { margin: 0; color: var(--accent); font-size: 1.8rem; font-weight: 750; line-height: 1.2; }
     .section { padding-block: clamp(42px, 6vw, 80px); border-top: 1px solid var(--line); }
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 26px; }
     .eyebrow {
@@ -170,6 +179,11 @@
     .project-body { display: flex; flex-direction: column; align-items: start; flex: 1; padding: clamp(20px, 2.5vw, 30px); }
     .project-body p, .experience p, .about-card p { color: var(--muted); margin: 10px 0 16px; }
     .project-body .tags { margin-bottom: 20px; }
+    .project-highlights {
+      margin: 0 0 18px; padding-left: 20px; color: var(--muted); font-size: .9rem;
+    }
+    .project-highlights li::marker { color: var(--accent); }
+    .project-highlights li + li { margin-top: 3px; }
     .project-body .link-row { margin-top: auto; }
     .project-type { margin: 0 0 8px; color: var(--accent); font-size: .72rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
     .project.compact .project-body { padding: 24px; }
@@ -183,6 +197,9 @@
     .experience h3 a { color: var(--text); }
     .about-card { padding: clamp(22px, 3vw, 36px); }
     .about-card + .about-card { display: flex; flex-direction: column; gap: 14px; }
+    .skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .skill-card { padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
+    .skill-card h3 { margin-bottom: 14px; }
     .achievement { padding: 14px; border-radius: 12px; background: var(--soft); color: var(--accent); font-weight: 650; }
     .contact-panel {
       display: flex; justify-content: space-between; align-items: center; gap: 24px;
@@ -216,6 +233,11 @@
       .section-heading { display: block; }
       .section-note { margin-top: 8px; }
       .project-grid, .experience-grid, .about-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .skill-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .overview { margin-bottom: 28px; padding: 12px 0; }
+      .overview div { padding: 3px 10px; text-align: center; }
+      .overview dt { font-size: .75rem; }
+      .overview dd { font-size: 1.4rem; }
       .contact-panel { display: block; }
       .contact-panel .link-row { margin-top: 16px; }
     }
@@ -242,7 +264,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="#home" aria-label="Yash Vardhan, home"><span class="brand-mark" aria-hidden="true">YV</span><span class="brand-name">Yash Vardhan</span></a>
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a>
+        <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
       </nav>
       <div class="header-actions">
         <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
@@ -251,7 +273,7 @@
         <details class="mobile-nav" id="mobile-nav">
           <summary>Menu</summary>
           <nav aria-label="Mobile navigation">
-            <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a>
+            <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
           </nav>
         </details>
       </div>
@@ -359,6 +381,11 @@
         <div class="visual-label bottom"><span>AI · Web · Automation</span><span>YV</span></div>
       </div>
     </section>
+    <dl class="wrap overview" aria-label="Portfolio overview">
+      <div><dt>Projects</dt><dd>4</dd></div>
+      <div><dt>Internships</dt><dd>4</dd></div>
+      <div><dt>Technical skills</dt><dd>8</dd></div>
+    </dl>
     <section class="wrap section" id="projects" aria-labelledby="projects-title">
       <div class="section-heading">
         <div><p class="eyebrow">Selected work</p><h2 id="projects-title">Featured projects</h2></div>
@@ -380,6 +407,9 @@
           <div class="project-body">
             <p class="project-type">Featured · Construction</p><h3>Trust Karigar</h3>
             <p>A construction platform connecting homeowners, contractors and labour, with AI-assisted cost estimation, design suggestions and project planning concepts.</p>
+            <ul class="project-highlights" aria-label="Trust Karigar highlights">
+              <li>AI-assisted cost estimation</li><li>Design suggestions</li><li>Project planning concepts</li>
+            </ul>
             <ul class="tags" aria-label="Trust Karigar technologies"><li>AI/ML</li><li>Web application</li><li>Cost estimation</li></ul>
             <div class="link-row"><a class="button primary" href="https://construction-platform-theta.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Trust Karigar live demo (opens in a new tab)">Live demo ↗</a></div>
           </div>
@@ -400,6 +430,9 @@
           <div class="project-body">
             <p class="project-type">Featured · Learning</p><h3>Pathways AI</h3>
             <p>An AI-powered learning and career guidance platform for exploring learning paths, discovering courses, assessing knowledge and finding certificate opportunities.</p>
+            <ul class="project-highlights" aria-label="Pathways AI highlights">
+              <li>Learning path discovery</li><li>Knowledge assessments</li><li>Certificate opportunities</li>
+            </ul>
             <ul class="tags" aria-label="Pathways AI technologies"><li>AI/ML</li><li>Web application</li><li>Learning paths</li></ul>
             <div class="link-row"><a class="button primary" href="https://pathways-ai-groq.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Pathways AI live demo (opens in a new tab)">Live demo ↗</a></div>
           </div>
@@ -446,6 +479,25 @@
         </article>
       </div>
     </section>
+    <section class="wrap section" id="skills" aria-labelledby="skills-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Technical toolkit</p><h2 id="skills-title">Skills &amp; technologies</h2></div>
+      </div>
+      <div class="skill-grid">
+        <article class="skill-card">
+          <h3>Frontend</h3>
+          <ul class="tags"><li>React.js</li><li>JavaScript / TypeScript</li></ul>
+        </article>
+        <article class="skill-card">
+          <h3>Backend &amp; full stack</h3>
+          <ul class="tags"><li>Python</li><li>Node.js</li><li>API Integration</li><li>Full Stack Development</li></ul>
+        </article>
+        <article class="skill-card">
+          <h3>AI &amp; automation</h3>
+          <ul class="tags"><li>Generative AI and LLMs</li><li>AI Automation</li></ul>
+        </article>
+      </div>
+    </section>
     <section class="wrap section" id="about" aria-labelledby="about-title">
       <div class="section-heading"><div><p class="eyebrow">Background</p><h2 id="about-title">About me</h2></div></div>
       <div class="about-grid">
@@ -456,9 +508,6 @@
         </article>
         <article class="about-card">
           <div><p class="eyebrow">Education</p><h3>B.Tech in Artificial Intelligence and Machine Learning</h3><p>Inderprastha Engineering College, AKTU</p></div>
-          <div><p class="eyebrow">Technical skills</p>
-            <ul class="tags"><li>Python</li><li>React.js</li><li>JavaScript / TypeScript</li><li>Node.js</li><li>Generative AI and LLMs</li><li>API Integration</li><li>Full Stack Development</li><li>AI Automation</li></ul>
-          </div>
         </article>
       </div>
     </section>
